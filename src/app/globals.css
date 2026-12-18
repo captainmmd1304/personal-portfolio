@@ -18,7 +18,7 @@ body:has(dialog[open]) {overflow:hidden}
 .wrap {width:min(88%,1200px);margin-inline:auto}
 :focus-visible {outline:2px solid var(--color-lime);outline-offset:5px}
 button {cursor:pointer}
-.brand {font-size:23px;letter-spacing:-.08em}
+.brand {font-size:23px;letter-spacing:-.02em}
 .navlinks {gap:clamp(12px,2vw,32px);font-size:15px}
 .navlinks a {position:relative;padding-block:12px;opacity:.68;transition:opacity .16s}
 .navlinks a:hover,.navlinks [aria-current] {opacity:1}
@@ -29,7 +29,7 @@ button {cursor:pointer}
 .location {font-size:12px;letter-spacing:.16em;margin-bottom:30px}
 .location span {box-shadow:0 0 13px color-mix(in srgb,var(--color-lime) 48%,transparent)}
 h1,h2,h3 {font-family:var(--syne),sans-serif;font-weight:700}
-h1 {font-size:min(7.55vw,103px);line-height:.99;font-weight:800;letter-spacing:-.065em}
+h1 {font-size:min(7.55vw,103px);line-height:1.04;letter-spacing:normal}
 .letter {display:inline-block;animation:rise .44s cubic-bezier(.2,.7,.3,1) backwards}
 .typing {margin-top:32px;font-size:clamp(16px,1.65vw,24px);letter-spacing:-.045em}
 .typing i {display:inline-block;width:.38em;height:1.04em;vertical-align:-.13em;margin-left:.2em;background:var(--color-lime);animation:blink 1s steps(1) infinite}
@@ -44,7 +44,7 @@ p {line-height:1.7;opacity:.72}
 #home::before {content:"";position:absolute;inset:0;background:radial-gradient(var(--color-text) .65px,transparent 1px) 0 0/26px 26px;opacity:.18;mask-image:radial-gradient(ellipse at 80% 48%,var(--color-background),transparent 68%)}
 .blob {position:absolute;z-index:-1;width:43vw;aspect-ratio:1;right:2%;top:12%;background:radial-gradient(ellipse,var(--color-cobalt),transparent 67%);filter:blur(50px);opacity:.46;animation:float 14s ease-in-out infinite alternate}
 .second {right:28%;top:48%;width:35vw;opacity:.22;animation-delay:-10s}
-.sculpture {position:absolute;width:53%;right:-5%;top:50%;transform:translateY(-50%);overflow:visible}
+.sculpture {position:absolute;width:49%;right:-5%;top:50%;transform:translateY(-50%);overflow:visible}
 h2 {display:flex;align-items:center;gap:22px;font-size:clamp(34px,5vw,64px);letter-spacing:-.055em;line-height:1.15;margin-bottom:48px}
 small {font:500 14px var(--jet),monospace;letter-spacing:0;color:var(--color-lime)}
 h3 {font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.035em}
