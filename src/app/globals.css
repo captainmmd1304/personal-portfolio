@@ -1,0 +1,96 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-*: initial;
+  --color-background: #05060A;
+  --color-surface: #0B0D14;
+  --color-cobalt: #1F4BFF;
+  --color-lime: #C6FF00;
+  --color-text: #E8ECF5;
+}
+@theme inline {
+  --font-display: var(--syne), sans-serif;
+  --font-sans: var(--space), sans-serif;
+  --font-mono: var(--jet), monospace;
+}
+html {scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:dark}
+body:has(dialog[open]) {overflow:hidden}
+.wrap {width:min(88%,1200px);margin-inline:auto}
+:focus-visible {outline:2px solid var(--color-lime);outline-offset:5px}
+button {cursor:pointer}
+.brand {font-size:23px;letter-spacing:-.08em}
+.navlinks {gap:clamp(12px,2vw,32px);font-size:15px}
+.navlinks a {position:relative;padding-block:12px;opacity:.68;transition:opacity .16s}
+.navlinks a:hover,.navlinks [aria-current] {opacity:1}
+.navlinks [aria-current]::after {content:"";position:absolute;bottom:3px;left:25%;width:50%;height:2px;background:var(--color-cobalt);box-shadow:0 0 10px var(--color-cobalt)}
+.shortcut {@apply flex items-center gap-3 rounded-lg border border-text/15 bg-surface px-3 py-2 text-xs text-text/80 hover:border-cobalt}
+.hero {min-height:max(660px,calc(100svh - 72px));padding-block:64px 110px}
+.intro {position:relative;z-index:1}
+.location {font-size:12px;letter-spacing:.16em;margin-bottom:30px}
+.location span {box-shadow:0 0 13px color-mix(in srgb,var(--color-lime) 48%,transparent)}
+h1,h2,h3 {font-family:var(--syne),sans-serif;font-weight:700}
+h1 {font-size:min(7.55vw,103px);line-height:.99;font-weight:800;letter-spacing:-.065em}
+.letter {display:inline-block;animation:rise .44s cubic-bezier(.2,.7,.3,1) backwards}
+.typing {margin-top:32px;font-size:clamp(16px,1.65vw,24px);letter-spacing:-.045em}
+.typing i {display:inline-block;width:.38em;height:1.04em;vertical-align:-.13em;margin-left:.2em;background:var(--color-lime);animation:blink 1s steps(1) infinite}
+p {line-height:1.7;opacity:.72}
+.tagline {margin:12px 0 34px;font-size:clamp(14px,1.24vw,18px)}
+.primary {@apply relative isolate inline-flex items-center justify-center gap-5 overflow-hidden rounded-xl bg-lime px-6 py-4 font-bold text-background;transition:transform .18s}
+.primary::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--color-text);opacity:0;transition:opacity .18s}
+.primary:hover {transform:scale(1.035)}
+.primary:hover::before {opacity:.25}
+.scroll {position:absolute;bottom:32px;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;opacity:.68}
+.scroll span {font-size:22px}
+#home::before {content:"";position:absolute;inset:0;background:radial-gradient(var(--color-text) .65px,transparent 1px) 0 0/26px 26px;opacity:.18;mask-image:radial-gradient(ellipse at 80% 48%,var(--color-background),transparent 68%)}
+.blob {position:absolute;z-index:-1;width:43vw;aspect-ratio:1;right:2%;top:12%;background:radial-gradient(ellipse,var(--color-cobalt),transparent 67%);filter:blur(50px);opacity:.46;animation:float 14s ease-in-out infinite alternate}
+.second {right:28%;top:48%;width:35vw;opacity:.22;animation-delay:-10s}
+.sculpture {position:absolute;width:53%;right:-5%;top:50%;transform:translateY(-50%);overflow:visible}
+h2 {display:flex;align-items:center;gap:22px;font-size:clamp(34px,5vw,64px);letter-spacing:-.055em;line-height:1.15;margin-bottom:48px}
+small {font:500 14px var(--jet),monospace;letter-spacing:0;color:var(--color-lime)}
+h3 {font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.035em}
+.job::before {content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;background:var(--color-cobalt);border-radius:50%;box-shadow:0 0 15px var(--color-cobalt)}
+.tag {@apply rounded-md border border-lime/15 bg-lime/5 px-3 py-1 font-mono text-xs text-lime}
+.card {@apply relative rounded-2xl border border-cobalt/30 bg-surface p-6 md:p-9;transition:transform .22s}
+.card::before {content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;border:1px solid var(--color-cobalt);box-shadow:0 8px 36px color-mix(in srgb,var(--color-cobalt) 22%,transparent);opacity:0;transition:opacity .22s}
+.card:hover {transform:translateY(-5px)}
+.card:hover::before {opacity:1}
+main section:not(#home) a:not(.primary) {text-decoration:underline var(--color-cobalt) 2px;text-underline-offset:6px}
+main section:not(#home) a:not(.primary):hover {text-decoration-color:var(--color-text)}
+dialog {@apply m-auto w-[90%] max-w-md rounded-2xl border border-cobalt/50 bg-surface text-text}
+#contact-dialog {max-width:40rem;max-height:90dvh;overflow-y:auto}
+dialog::backdrop {@apply bg-background/85}
+.command {@apply block w-full rounded-lg p-3 text-left hover:bg-cobalt/25}
+
+@keyframes blink {50%{opacity:0}}
+@keyframes float {to{transform:translate(-18%,-12%) scale(1.24)}}
+@keyframes rise {from{transform:translateY(.4em);opacity:0}}
+@media(max-width:980px){
+  .navlinks {overflow-x:auto;scrollbar-width:none;gap:18px;margin-inline:16px;font-size:14px}
+  .navlinks a {flex:none}
+  .navlinks a:focus-visible {outline-offset:-2px}
+  .shortcut,.brand {flex:none}
+  h2 {gap:12px;font-size:clamp(26px,6vw,46px);overflow-wrap:anywhere}
+  small {flex:none}
+}
+@media(max-width:760px){
+  .hero {min-height:0;padding-block:52px 0}
+  .sculpture {position:relative;order:2;width:min(90%,410px);right:auto;top:auto;transform:none;align-self:center;margin:10px 0 30px}
+  .blob {top:auto;bottom:0;width:100vw;right:0}
+  .second {top:12%;right:-44%;bottom:auto}
+  .location {margin-bottom:20px;font-size:11px}
+  h1 {font-size:11.5vw}
+  .typing {margin-top:22px;font-size:clamp(14px,4.35vw,20px)}
+  .tagline {margin:8px 0 24px;font-size:clamp(11px,3.46vw,16px)}
+  .primary {padding:13px 19px;font-size:14px}
+  .scroll,kbd,.navlinks a:first-child {display:none}
+  .brand {font-size:18px}
+  .navlinks {font-size:13px;gap:15px;margin-inline:12px}
+  .shortcut {padding:8px}
+  nav.wrap {width:94%}
+}
+@media(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
+  .card:hover,.primary:hover {transform:none}
+  main div[style] {opacity:1!important;transform:none!important}
+}
