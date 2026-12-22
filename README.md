@@ -12,7 +12,7 @@ This repository contains my single-page portfolio. It brings together my work in
 
 ## Design and interaction
 
-The site uses a midnight background, a cobalt wireframe sculpture, and lime accents. Visitors can scroll through the page, follow the sticky navigation, or press **Ctrl+K** or **⌘K** to jump to a section. The animations respect reduced-motion preferences.
+The site uses a midnight background, a cobalt wireframe portrait, and lime accents. Particles form the portrait when the page loads. Visitors can scroll through the page, follow the sticky navigation, or press **Ctrl+K** or **⌘K** to jump to a section. The animations respect reduced-motion preferences.
 
 Built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 

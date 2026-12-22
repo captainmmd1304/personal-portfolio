@@ -2,7 +2,7 @@ import ContactForm from "./contact-form"
 import { profile, labels, research, sections, work, education, skills } from "../data"
 import { Controls } from "./controls"
 import { Reveal, Timeline, Name, Typing } from "./motion"
-import { Sculpture } from "./art"
+import { Portrait } from "./art"
 import Projects from "./projects"
 
 export const revalidate=3600
@@ -25,7 +25,7 @@ export default function Home(){
     <section id="home" className="relative isolate overflow-hidden">
       <div className="blob"/><div className="blob second"/>
       <div className="wrap hero relative flex flex-col justify-center">
-        <Sculpture/>
+        <Portrait/>
         <div className="intro">
           <div className="location flex items-center gap-3 font-mono uppercase">
             <span className="size-2 rounded-full bg-lime"/>{profile.location}
